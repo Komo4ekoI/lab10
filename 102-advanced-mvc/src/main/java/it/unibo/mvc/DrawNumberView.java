@@ -28,4 +28,11 @@ public interface DrawNumberView {
      * @param res the result of the last draw
      */
     void result(DrawResult res);
+
+    /**
+     * Shows an error message via UI.
+     * 
+     * @param message to be dispayed
+     */
+    void displayError(String message);
 }

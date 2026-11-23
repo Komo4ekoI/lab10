@@ -16,16 +16,17 @@ public final class DrawNumberImpl implements DrawNumber {
 
     /**
      * Constructor.
-     *
-     * @param min The minimum allowed number
-     * @param max The maximum allowed number
-     * @param attempts The maximum attempts count
-     * @throws IllegalStateException if the configuration is not consistent
+     * 
+     * @param config limits configuration
+     * @throws IllegalArgumentException if config is inconsistent
      */
-    public DrawNumberImpl(final int min, final int max, final int attempts) {
-        this.min = min;
-        this.max = max;
-        this.attempts = attempts;
+    public DrawNumberImpl(final Configuration config) {
+        if (!config.isConsistent()) {
+            throw new IllegalArgumentException("The provided configuration is not consistent");
+        }
+        min = config.getMin();
+        max = config.getMax();
+        attempts = config.getAttempts();
         this.reset();
     }
 
