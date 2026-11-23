@@ -13,8 +13,7 @@ import java.util.function.UnaryOperator;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import static java.util.Collections.emptyList;
-import static java.util.Collections.emptyMap;
+import com.google.common.collect.Sets;
 
 /**
  * This class will contain four utility functions on lists and maps, of which the first one is provided as example.
@@ -68,7 +67,9 @@ public final class LambdaUtilities {
         /*
          * Suggestion: consider Optional.filter
          */
-        return emptyList();
+        final List<Optional<T>> convertedList = new ArrayList<>(list.size());
+        list.forEach(i -> convertedList.add(Optional.ofNullable(i).filter(pre)));
+        return convertedList;
     }
 
     /**
@@ -89,7 +90,9 @@ public final class LambdaUtilities {
         /*
          * Suggestion: consider Map.merge
          */
-        return emptyMap();
+        final Map<R, Set<T>> convertedMap = new HashMap<>(list.size());
+        list.forEach(i -> convertedMap.merge(op.apply(i), Set.of(i), Sets::union));
+        return convertedMap;
     }
 
     /**
@@ -112,7 +115,9 @@ public final class LambdaUtilities {
          *
          * Keep in mind that a map can be iterated through its forEach method
          */
-        return emptyMap();
+        final Map<K, V> convertedMap = new HashMap<>(map.size());
+        map.forEach((key, value) -> convertedMap.put(key, value.orElseGet(def)));
+        return convertedMap;
     }
 
     /**
