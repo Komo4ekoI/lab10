@@ -73,7 +73,7 @@ public final class DrawNumberApp implements DrawNumberViewObserver {
         if (config.isConsistent()) {
             this.model = new DrawNumberImpl(config);
         } else {
-            showError("The configuration isn't cosistent. Fields:"
+            showError("The configuration isn't consistent. Fields:"
                 + "\nMinimum: " + config.getMin()
                 + "\nMaximum: " + config.getMax()
                 + "\nAttempts: " + config.getAttempts()
