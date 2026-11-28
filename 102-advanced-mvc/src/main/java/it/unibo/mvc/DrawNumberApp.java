@@ -132,7 +132,6 @@ public final class DrawNumberApp implements DrawNumberViewObserver {
         new DrawNumberApp(
             new DrawNumberViewImpl(),
             new DrawNumberViewImpl(),
-            new DrawNumberViewImpl(),
             new PrintStreamView(System.out),
             new PrintStreamView("out.log")
         );
